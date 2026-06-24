@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokerKG — Лучший покер-рум в Кыргызстане</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1596345781609399');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1596345781609399&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --felt:        #080c14;
+      --gold:        #c9a84c;
+      --gold-bright: #f0cb6e;
+      --gold-dim:    rgba(201,168,76,.18);
+      --crimson:     #b02030;
+      --accent:      #1a3a8f;      /* Кыргызстан — синий флага */
+      --accent-glow: rgba(26,58,143,.25);
+      --cream:       #f2ead8;
+      --cream-dim:   #b8a882;
+      --white:       #ffffff;
+      --body-text:   #cfc4a8;
+      --green-live:  #3ecf4f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--felt);
+      color: var(--cream);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* ─── FELT GRAIN ────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg,  rgba(255,255,255,.008) 0, rgba(255,255,255,.008) 1px, transparent 1px, transparent 9px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.008) 0, rgba(255,255,255,.008) 1px, transparent 1px, transparent 9px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── DEEP GLOW ─────────────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 28%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vw;
+      height: 60vw;
+      background: radial-gradient(ellipse, rgba(201,168,76,.065) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── FLOATING SUITS ────────────────────────────────────── */
+    .bg-suits {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-suit {
+      position: absolute;
+      opacity: 0.032;
+      user-select: none;
+      animation: floatUp linear infinite;
+      color: var(--gold);
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   }
+      100% { transform: translateY(-20vh) rotate(300deg); }
+    }
+    .bg-suit:nth-child(1){ left:4%;  font-size:70px;  animation-duration:30s; animation-delay:0s;   }
+    .bg-suit:nth-child(2){ left:16%; font-size:110px; animation-duration:38s; animation-delay:-9s;  }
+    .bg-suit:nth-child(3){ left:31%; font-size:65px;  animation-duration:24s; animation-delay:-4s;  }
+    .bg-suit:nth-child(4){ left:49%; font-size:95px;  animation-duration:43s; animation-delay:-17s; }
+    .bg-suit:nth-child(5){ left:64%; font-size:80px;  animation-duration:32s; animation-delay:-2s;  }
+    .bg-suit:nth-child(6){ left:79%; font-size:105px; animation-duration:27s; animation-delay:-11s; }
+    .bg-suit:nth-child(7){ left:90%; font-size:72px;  animation-duration:35s; animation-delay:-6s;  }
+    @media (prefers-reduced-motion: reduce) { .bg-suit { animation: none; } }
+
+    /* ─── PAGE ──────────────────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    /* ─── HEADER ────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      border-bottom: 1px solid rgba(201,168,76,.13);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-spade {
+      font-size: 26px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .05em;
+    }
+    .logo-text span { color: var(--white); }
+
+    /* KG flag stripe accent under logo */
+    .logo-flag {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .flag-stripe {
+      height: 3px;
+      border-radius: 2px;
+    }
+    .flag-stripe.red  { width: 20px; background: #e8112d; }
+    .flag-stripe.gold { width: 8px;  background: var(--gold); }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cream-dim);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green-live);
+      box-shadow: 0 0 10px var(--green-live);
+      animation: blink 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes blink {
+      0%,100%{ opacity:1; transform:scale(1); }
+      50%    { opacity:.55; transform:scale(1.35); }
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 52px 20px 72px;
+    }
+
+    /* Card fan */
+    .card-fan {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 44px;
+      position: relative;
+      height: clamp(90px, 14vw, 130px);
+      width: clamp(220px, 50vw, 380px);
+    }
+    .card {
+      position: absolute;
+      width: clamp(52px, 8vw, 72px);
+      aspect-ratio: 2/3;
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(17px, 3vw, 26px);
+      box-shadow: 0 10px 40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+      transform-origin: bottom center;
+      bottom: 0;
+    }
+    .card.red   { color: var(--crimson); }
+    .card.black { color: #0d0d0d; }
+    .card:nth-child(1){ left:calc(50% - 140px); transform: rotate(-24deg); }
+    .card:nth-child(2){ left:calc(50% -  80px); transform: rotate(-12deg); }
+    .card:nth-child(3){ left:calc(50% -  20px); transform: rotate(0deg) translateY(-10px); }
+    .card:nth-child(4){ left:calc(50% +  40px); transform: rotate(12deg); }
+    .card:nth-child(5){ left:calc(50% + 100px); transform: rotate(24deg); }
+    .card:hover { transform: translateY(-20px) rotate(0deg) !important; box-shadow: 0 20px 60px rgba(0,0,0,.8), 0 0 24px rgba(201,168,76,.4); z-index:10; }
+
+    /* Eyebrow pill */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,.32);
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+
+    /* Headline */
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 8.5vw, 82px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -.015em;
+      color: var(--white);
+      margin-bottom: 16px;
+      text-shadow: 0 6px 50px rgba(0,0,0,.55);
+    }
+    .headline em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    /* Subline */
+    .subline {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: var(--body-text);
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+
+    /* Ornament */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+      opacity: .38;
+    }
+    .orn-line { flex:1; max-width:72px; height:1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .orn-line.r { background: linear-gradient(90deg, var(--gold), transparent); }
+    .orn-suit { font-size:13px; color: var(--gold); }
+
+    /* ─── CTA ────────────────────────────────────────────────── */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #b8902e 0%, #f0cb6e 40%, #d4a830 75%, #b8902e 100%);
+      color: #120a00;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(15px, 2.4vw, 18px);
+      font-weight: 700;
+      letter-spacing: .035em;
+      padding: clamp(15px, 2.4vw, 19px) clamp(32px, 5vw, 56px);
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      width: min(100%, 420px);
+      box-shadow:
+        0 0 0 1px rgba(240,203,110,.55),
+        0 8px 36px rgba(184,144,46,.4),
+        0 2px 0 rgba(255,255,255,.22) inset;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.18) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: -60%; left: -70%;
+      width: 45%; height: 220%;
+      background: rgba(255,255,255,.22);
+      transform: skewX(-22deg);
+      transition: left .45s ease;
+    }
+    .cta-btn:hover::after { left: 130%; }
+    .cta-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 0 0 1px rgba(240,203,110,.8),
+        0 14px 52px rgba(184,144,46,.55),
+        0 2px 0 rgba(255,255,255,.22) inset;
+    }
+    .cta-btn:active { transform: translateY(0) scale(.99); }
+
+    .tg-icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .cta-note {
+      font-size: 12px;
+      color: var(--cream-dim);
+      letter-spacing: .04em;
+    }
+
+    /* ─── FEATURES ───────────────────────────────────────────── */
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: clamp(16px, 4vw, 48px);
+      flex-wrap: wrap;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(201,168,76,.11);
+      width: 100%;
+      max-width: 760px;
+    }
+    .feat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 90px;
+    }
+    .feat-icon { font-size: 26px; margin-bottom: 4px; line-height: 1; }
+    .feat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .feat-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--cream-dim);
+      text-align: center;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      max-width: 90px;
+      line-height: 1.45;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 11px;
+      color: rgba(184,168,130,.3);
+      border-top: 1px solid rgba(201,168,76,.07);
+      letter-spacing: .04em;
+    }
+
+    /* ─── MOBILE ─────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      header { padding: 14px 18px; }
+      .live-badge .badge-text { display: none; }
+      .hero { padding: 36px 16px 56px; }
+      .card-fan { width: 260px; height: 100px; margin-bottom: 36px; }
+      .card:nth-child(1){ left: calc(50% - 110px); }
+      .card:nth-child(2){ left: calc(50% -  60px); }
+      .card:nth-child(3){ left: calc(50% -  10px); }
+      .card:nth-child(4){ left: calc(50% +  40px); }
+      .card:nth-child(5){ left: calc(50% +  90px); }
+      .subline { font-size: 15px; }
+      .cta-btn { font-size: 15px; padding: 16px 28px; width: 100%; }
+      .features { gap: 14px 28px; margin-top: 40px; padding-top: 28px; }
+      .feat-value { font-size: 28px; }
+    }
+
+    @media (max-width: 360px) {
+      .headline { font-size: 34px; }
+      .card-fan { width: 220px; }
+      .card { width: 44px; font-size: 14px; }
+      .card:nth-child(1){ left: calc(50% - 95px); }
+      .card:nth-child(2){ left: calc(50% - 52px); }
+      .card:nth-child(3){ left: calc(50% -  9px); }
+      .card:nth-child(4){ left: calc(50% + 34px); }
+      .card:nth-child(5){ left: calc(50% + 77px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-suits" aria-hidden="true">
+    <div class="bg-suit">♠</div>
+    <div class="bg-suit">♥</div>
+    <div class="bg-suit">♣</div>
+    <div class="bg-suit">♦</div>
+    <div class="bg-suit">♠</div>
+    <div class="bg-suit">♥</div>
+    <div class="bg-suit">♣</div>
+  </div>
+
+  <div class="page">
+
+    <!-- ── HEADER ── -->
+    <header>
+      <div></div>
+      <div class="live-badge">
+        <span class="dot"></span>
+        <span class="badge-text">Игроки онлайн</span>
+      </div>
+    </header>
+
+    <!-- ── HERO ── -->
+    <main class="hero">
+
+      <!-- Card fan -->
+      <div class="card-fan" aria-hidden="true">
+        <div class="card red">A♥</div>
+        <div class="card black">K♠</div>
+        <div class="card red">Q♦</div>
+        <div class="card black">J♣</div>
+        <div class="card red">10♥</div>
+      </div>
+
+      <!-- Eyebrow -->
+      <div class="eyebrow">
+        ♣ &nbsp;Покер-рум №1 в Кыргызстане&nbsp; ♣
+      </div>
+
+      <!-- Headline -->
+      <h1 class="headline">
+        Играй. Побеждай.
+        <em>Стань чемпионом.</em>
+      </h1>
+
+      <!-- Subline -->
+      <p class="subline">
+        Надёжный покер-рум с лучшими бонусами, живыми игроками и мгновенным доступом. Честная игра и полная поддержка для игроков из Кыргызстана.
+      </p>
+
+      <!-- Ornament -->
+      <div class="ornament" aria-hidden="true">
+        <div class="orn-line"></div>
+        <span class="orn-suit">♦</span>
+        <span class="orn-suit">♠</span>
+        <span class="orn-suit">♥</span>
+        <span class="orn-suit">♣</span>
+        <div class="orn-line r"></div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-wrap">
+        <a
+          href="https://t.me/+dm8CamG_BfljODEy"
+          class="cta-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="fbq('track','Lead')"
+        >
+          <svg class="tg-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.265 2.428a1.5 1.5 0 0 0-1.52-.21L2.095 9.54a1.5 1.5 0 0 0 .06 2.79l4.34 1.46 1.56 5.3a.5.5 0 0 0 .84.19l2.56-2.46 4.63 3.58a1.5 1.5 0 0 0 2.38-.9l3-16a1.5 1.5 0 0 0-.2-1.07z" fill="#120a00"/>
+          </svg>
+          Начать игру в Telegram
+        </a>
+        <span class="cta-note">⚡ Бесплатный вход · Быстрый старт через Telegram</span>
+      </div>
+
+      <!-- Features -->
+      <div class="features">
+        <div class="feat">
+          <div class="feat-icon">🎯</div>
+          <div class="feat-value">24/7</div>
+          <div class="feat-label">Игроки онлайн</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">👥</div>
+          <div class="feat-value">5000+</div>
+          <div class="feat-label">Активных игроков</div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">⚡</div>
+          <div class="feat-value">5 сек</div>
+          <div class="feat-label">Вход через Telegram</div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>18+</footer>
+
+  </div>
+
+</body>
+</html>
